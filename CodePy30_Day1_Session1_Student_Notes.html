@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodePy 30 | Day 1 – Session 1</title>
+<style>
+:root{--navy:#101b3b;--blue:#315efb;--cyan:#38bdf8;--ink:#182235;--muted:#64748b;--bg:#f3f6fc;--card:#fff;--line:#e5eaf3;--green:#0f9f6e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font:16px/1.7 Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(125deg,#101b3b,#1d3c91 70%,#315efb);color:#fff;padding:54px 22px 46px}
+.hero{max-width:1100px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800;color:#bcd0ff}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:12px 0}
+header p{color:#dce7ff;max-width:650px;margin:10px 0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #ffffff55;background:#ffffff16;padding:6px 12px;border-radius:30px;font-size:13px}
+.layout{max-width:1200px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px}
+aside{align-self:start;position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-height:calc(100vh - 32px);overflow:auto}
+aside strong{display:block;margin-bottom:10px;color:var(--navy)}
+aside a{display:block;text-decoration:none;color:#53627a;padding:7px 9px;border-radius:8px;font-size:13px}
+aside a:hover{background:#eef3ff;color:var(--blue)}
+main{min-width:0}.intro,.lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:25px;margin-bottom:18px;box-shadow:0 8px 24px #1c2b4a08}
+h2{font-size:24px;line-height:1.3;color:var(--navy);margin:0 0 14px}
+h3{font-size:17px;color:#263b69;margin:20px 0 8px}
+p{margin:8px 0}.muted{color:var(--muted)}
+.number{display:inline-grid;place-items:center;width:32px;height:32px;background:#eaf0ff;color:var(--blue);border-radius:10px;font-weight:800;margin-right:8px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:15px 0}
+.tile{border:1px solid var(--line);background:#fbfcff;border-radius:12px;padding:15px}
+.tile b{display:block;color:#243a70;margin-bottom:4px}
+.callout{padding:14px 16px;border-left:4px solid var(--blue);background:#eff4ff;border-radius:8px;margin:15px 0}
+.callout.green{border-color:var(--green);background:#edfbf5}
+.callout.orange{border-color:#ed9b27;background:#fff8eb}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101827;color:#e8efff;border-radius:11px;padding:17px 18px;overflow-x:auto;font:14px/1.7 Consolas,Monaco,monospace;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#eef3ff;color:#243b77}
+ol,ul{padding-left:23px}li{margin:5px 0}
+.question{padding:13px 15px;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fcfdff}
+.question summary{cursor:pointer;font-weight:650;color:#263b69}
+.answer{color:var(--green);padding:8px 0 0}
+.progress-wrap{height:5px;background:#dce5f7;position:fixed;top:0;left:0;width:100%;z-index:10}
+#progress{height:5px;width:0;background:#38bdf8}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;background:var(--blue);color:white;padding:11px 16px;border-radius:9px;font-weight:700;cursor:pointer}
+button.secondary{background:#eaf0ff;color:#2345b4}
+footer{text-align:center;padding:30px 15px;color:#dce7ff;background:var(--navy);margin-top:25px}
+footer b{letter-spacing:2px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:relative;top:auto;max-height:none}aside nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}}
+@media(max-width:520px){.intro,.lesson{padding:18px}.layout{padding:0 12px}.grid{grid-template-columns:1fr}table{font-size:12px}}
+@media print{body{background:white}.layout{display:block;max-width:none}.layout aside,.actions,.progress-wrap{display:none}.intro,.lesson{box-shadow:none;break-inside:avoid;border:1px solid #ddd}header,footer{background:white;color:#111}header p,.eyebrow{color:#333}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div id="progress"></div></div>
+<header>
+  <div class="hero">
+    <div class="eyebrow">HEMAZ HUB presents · CODEPY 30</div>
+    <h1>Introduction to<br>Programming &amp; Python</h1>
+    <p>Think logically. Write instructions. Solve problems.</p>
+    <div class="meta"><span class="pill">DAY 1 · SESSION 1</span><span class="pill">27 December 2026</span><span class="pill">Student Learning Notes</span></div>
+  </div>
+</header>
+
+<div class="layout">
+<aside>
+  <strong>SESSION CONTENTS</strong>
+  <nav>
+    <a href="#outcomes">Learning outcomes</a>
+    <a href="#programming">1. Programming</a>
+    <a href="#everyday">Everyday programs</a>
+    <a href="#terms">2. Core terms</a>
+    <a href="#algorithm">ATM algorithm</a>
+    <a href="#source">3. Source code</a>
+    <a href="#binary">4. Bits &amp; binary</a>
+    <a href="#patterns">Two-bit patterns</a>
+    <a href="#languages">5. Language levels</a>
+    <a href="#notation">Same idea, three forms</a>
+    <a href="#translators">6. Language translators</a>
+    <a href="#python">7. What is Python?</a>
+    <a href="#characteristics">Python characteristics</a>
+    <a href="#applications">8. Applications</a>
+    <a href="#comparison">9. Python and C</a>
+    <a href="#tradeoffs">Strengths &amp; trade-offs</a>
+    <a href="#knowledge">10. Knowledge check</a>
+    <a href="#challenge">11. Mini challenge</a>
+    <a href="#summary">Session summary</a>
+  </nav>
+</aside>
+
+<main>
+<section class="intro" id="outcomes">
+  <h2>What you will learn</h2>
+  <p class="muted">By the end of this session, you should be able to:</p>
+  <div class="grid">
+    <div class="tile"><b>01 · Explain programming</b>Understand programs and instructions.</div>
+    <div class="tile"><b>02 · Describe algorithms</b>Arrange steps to solve a problem.</div>
+    <div class="tile"><b>03 · Understand computer languages</b>Differentiate machine, assembly and high-level languages.</div>
+    <div class="tile"><b>04 · Explain Python</b>Identify its characteristics and common applications.</div>
+  </div>
+</section>
+
+<section class="lesson" id="programming">
+  <h2><span class="number">01</span>What is programming?</h2>
+  <p><b>Programming</b> is the process of writing instructions that tell a computer how to perform a task.</p>
+  <div class="grid">
+    <div class="tile"><b>PROBLEM</b>A task that needs to be solved.</div>
+    <div class="tile"><b>INSTRUCTIONS</b>Steps that describe what to do.</div>
+    <div class="tile"><b>RESULT</b>The outcome after execution.</div>
+  </div>
+  <div class="callout"><b>Example:</b> An ATM follows instructions to verify a PIN and process a withdrawal.</div>
+</section>
+
+<section class="lesson" id="everyday">
+  <h2>Where do we see programs in everyday life?</h2>
+  <div class="grid">
+    <div class="tile"><b>ATM</b>Verifies a PIN and processes withdrawals.</div>
+    <div class="tile"><b>Online shopping</b>Manages products, payments and orders.</div>
+    <div class="tile"><b>College system</b>Stores attendance and student records.</div>
+    <div class="tile"><b>Navigation app</b>Calculates routes and provides directions.</div>
+  </div>
+</section>
+
+<section class="lesson" id="terms">
+  <h2><span class="number">02</span>Instruction, program and algorithm</h2>
+  <div class="grid">
+    <div class="tile"><b>INSTRUCTION</b>A single command or step.<p class="muted">Example: Display “Welcome”.</p></div>
+    <div class="tile"><b>PROGRAM</b>A collection of instructions that performs a task.<p class="muted">Example: A billing application.</p></div>
+    <div class="tile"><b>ALGORITHM</b>A finite, ordered sequence of steps to solve a problem.<p class="muted">Example: ATM withdrawal procedure.</p></div>
+  </div>
+  <div class="callout green">An algorithm describes the solution logic. A program expresses instructions in a programming language.</div>
+</section>
+
+<section class="lesson" id="algorithm">
+  <h2>Example algorithm: ATM withdrawal</h2>
+  <ol>
+    <li>Start</li><li>Insert ATM card</li><li>Enter PIN</li><li>Verify PIN</li>
+    <li>Enter withdrawal amount</li><li>Check available balance</li>
+    <li>Dispense cash or display an error</li><li>End transaction</li>
+  </ol>
+  <div class="callout orange">A complete algorithm must account for different outcomes, such as an incorrect PIN or insufficient balance.</div>
+</section>
+
+<section class="lesson" id="source">
+  <h2><span class="number">03</span>What is source code?</h2>
+  <p><b>Source code</b> is the human-readable text of a program, written using a programming language.</p>
+  <pre><code>print("Welcome to CodePy 30!")</code></pre>
+  <div class="tile"><b>PYTHON STATEMENT</b>This is a line of Python source code.</div>
+  <p class="muted">The programmer writes source code. A language implementation processes it so the computer can carry out the instructions.</p>
+</section>
+
+<section class="lesson" id="binary">
+  <h2><span class="number">04</span>Why do computers use 0 and 1?</h2>
+  <div class="grid">
+    <div class="tile"><b>BIT</b>A bit is a binary digit. Its value is either 0 or 1.</div>
+    <div class="tile"><b>BINARY</b>A number system that uses two digits: 0 and 1.</div>
+    <div class="tile"><b>DATA</b>Groups of bits represent numbers and encoded information.</div>
+  </div>
+  <div class="callout">A digital computer uses physical states that can be distinguished and represented as binary values.</div>
+</section>
+
+<section class="lesson" id="patterns">
+  <h2>How many patterns can two bits represent?</h2>
+  <div class="grid">
+    <div class="tile"><b>00</b>Pattern 1</div><div class="tile"><b>01</b>Pattern 2</div>
+    <div class="tile"><b>10</b>Pattern 3</div><div class="tile"><b>11</b>Pattern 4</div>
+  </div>
+  <h3>Two-bit calculation</h3>
+  <pre><code>2 bits  →  2²  →  4 possible patterns</code></pre>
+  <p><b>Try it:</b> How many patterns can 3 bits represent?</p>
+  <details class="question"><summary>Reveal the answer</summary><div class="answer">2³ = 8 possible patterns.</div></details>
+</section>
+
+<section class="lesson" id="languages">
+  <h2><span class="number">05</span>Three broad levels of programming languages</h2>
+  <div class="grid">
+    <div class="tile"><b>MACHINE LANGUAGE</b><ul><li>Uses binary instructions</li><li>Closest to processor execution</li><li>Hardware-specific</li></ul></div>
+    <div class="tile"><b>ASSEMBLY LANGUAGE</b><ul><li>Uses mnemonic instructions</li><li>Requires an assembler</li><li>Architecture-specific</li></ul></div>
+    <div class="tile"><b>HIGH-LEVEL LANGUAGE</b><ul><li>More readable syntax</li><li>Easier to develop and maintain</li><li>Examples: Python, Java, C</li></ul></div>
+  </div>
+  <div class="callout">General progression: Machine language → Assembly language → High-level language</div>
+</section>
+
+<section class="lesson" id="notation">
+  <h2>One idea, three forms of notation</h2>
+  <p class="muted">Illustrative examples of different notations:</p>
+  <h3>MACHINE · Binary instruction pattern</h3><pre><code>10110000 01100001</code></pre>
+  <h3>ASSEMBLY · Mnemonic-style instruction</h3><pre><code>MOV AL, 61h</code></pre>
+  <h3>HIGH-LEVEL · Readable Python statement</h3><pre><code>print("Hello")</code></pre>
+  <div class="callout orange">The machine and assembly examples depend on the processor architecture.</div>
+</section>
+
+<section class="lesson" id="translators">
+  <h2><span class="number">06</span>Compiler, interpreter and assembler</h2>
+  <div class="grid">
+    <div class="tile"><b>COMPILER</b>Translates source code into another form, often before program execution.<p class="muted">Common in C toolchains.</p></div>
+    <div class="tile"><b>INTERPRETER</b>Executes program instructions through a language runtime or interpreter.<p class="muted">Python commonly runs using an interpreter implementation.</p></div>
+    <div class="tile"><b>ASSEMBLER</b>Translates assembly-language instructions into machine code.</div>
+  </div>
+  <div class="callout">Python's execution model is more nuanced than simply saying it runs one source line at a time.</div>
+</section>
+
+<section class="lesson" id="python">
+  <h2><span class="number">07</span>What is Python?</h2>
+  <p><b>Python</b> is a high-level, general-purpose programming language designed for readability and productivity.</p>
+  <div class="grid">
+    <div class="tile"><b>CREATOR</b>Guido van Rossum</div>
+    <div class="tile"><b>FIRST RELEASE</b>1991</div>
+  </div>
+  <div class="callout">The name Python was inspired by the comedy group Monty Python, not the snake.</div>
+</section>
+
+<section class="lesson" id="characteristics">
+  <h2>Key characteristics of Python</h2>
+  <div class="grid">
+    <div class="tile"><b>High-level</b>Hides many low-level hardware details.</div>
+    <div class="tile"><b>Readable</b>Uses syntax designed to be clear.</div>
+    <div class="tile"><b>Dynamically typed</b>A name can refer to objects of different types.</div>
+    <div class="tile"><b>General-purpose</b>Used to build many kinds of applications.</div>
+    <div class="tile"><b>Cross-platform</b>Available on major operating systems.</div>
+    <div class="tile"><b>Rich ecosystem</b>Includes a standard library and third-party packages.</div>
+  </div>
+</section>
+
+<section class="lesson" id="applications">
+  <h2><span class="number">08</span>Where is Python used?</h2>
+  <div class="grid">
+    <div class="tile"><b>Artificial intelligence</b>Develop and experiment with intelligent systems.</div>
+    <div class="tile"><b>Cybersecurity</b>Automate tasks, analyse logs and build security scripts.</div>
+    <div class="tile"><b>Web development</b>Create backend applications and APIs.</div>
+    <div class="tile"><b>Data science</b>Clean, analyse and visualise data.</div>
+    <div class="tile"><b>Automation</b>Reduce repetitive manual work.</div>
+    <div class="tile"><b>Research &amp; education</b>Prototype ideas and learn programming.</div>
+  </div>
+</section>
+
+<section class="lesson" id="comparison">
+  <h2><span class="number">09</span>The same output in Python and C</h2>
+  <h3>PYTHON</h3>
+  <pre><code>print("Hello, CodePy 30!")</code></pre>
+  <h3>C</h3>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("Hello, CodePy 30!");
+    return 0;
+}</code></pre>
+  <div class="callout green">Python uses fewer lines for this simple example. Each language has strengths and appropriate use cases.</div>
+</section>
+
+<section class="lesson" id="tradeoffs">
+  <h2>Why use Python? Consider strengths and trade-offs.</h2>
+  <div class="grid">
+    <div class="tile"><b>STRENGTHS</b><ul><li>Beginner-friendly syntax</li><li>Fast development</li><li>Large collection of libraries</li><li>Strong community support</li><li>Useful for automation and prototyping</li></ul></div>
+    <div class="tile"><b>TRADE-OFFS</b><ul><li>Often slower than compiled low-level languages</li><li>May use more memory</li><li>Not ideal for every real-time or low-level task</li><li>Project dependencies need management</li></ul></div>
+  </div>
+</section>
+
+<section class="lesson" id="knowledge">
+  <h2><span class="number">10</span>Knowledge check</h2>
+  <p>Try answering these questions before opening the answers.</p>
+  <div class="question"><details><summary>1. What is programming?</summary><div class="answer">The process of writing instructions that tell a computer how to perform a task.</div></details></div>
+  <div class="question"><details><summary>2. How is an algorithm different from a program?</summary><div class="answer">An algorithm is an ordered solution plan; a program expresses instructions in a programming language.</div></details></div>
+  <div class="question"><details><summary>3. What is source code?</summary><div class="answer">Human-readable text of a program written using a programming language.</div></details></div>
+  <div class="question"><details><summary>4. What is a bit?</summary><div class="answer">A binary digit whose value is either 0 or 1.</div></details></div>
+  <div class="question"><details><summary>5. How do machine and assembly languages differ?</summary><div class="answer">Machine language uses binary instructions; assembly language uses mnemonic instructions and requires an assembler.</div></details></div>
+  <div class="question"><details><summary>6. What does an interpreter do?</summary><div class="answer">It executes program instructions through a language runtime or interpreter.</div></details></div>
+  <div class="question"><details><summary>7. Who created Python?</summary><div class="answer">Guido van Rossum.</div></details></div>
+  <div class="question"><details><summary>8. Name three applications of Python.</summary><div class="answer">Examples include artificial intelligence, cybersecurity, web development, data science, automation, research and education.</div></details></div>
+</section>
+
+<section class="lesson" id="challenge">
+  <h2><span class="number">11</span>Problem-solving activity: ATM withdrawal</h2>
+  <p>A customer wants to withdraw <b>₹2,000</b> from an ATM.</p>
+  <p>Your algorithm must account for:</p>
+  <div class="grid">
+    <div class="tile">Card insertion</div><div class="tile">PIN verification</div>
+    <div class="tile">Withdrawal amount</div><div class="tile">Available balance</div>
+    <div class="tile">Success or failure</div>
+  </div>
+  <div class="callout orange"><b>Your task:</b> Write the solution as ordered steps. Do not write Python code.</div>
+  <details class="question"><summary>Show a sample structure (not a complete solution)</summary>
+    <div class="answer">Start → Insert card → Enter and verify PIN → Enter amount → Check balance → Decide whether the withdrawal can proceed → Show the result → End.</div>
+  </details>
+</section>
+
+<section class="lesson" id="summary">
+  <h2>Session summary</h2>
+  <div class="grid">
+    <div class="tile"><b>PROGRAMMING</b>Instructions that solve a problem.</div>
+    <div class="tile"><b>LANGUAGES</b>Different ways to express instructions.</div>
+    <div class="tile"><b>PYTHON</b>A readable, general-purpose language.</div>
+  </div>
+  <div class="callout green"><b>Think before you code.</b><br>A programmer begins by understanding the problem and planning a logical solution.</div>
+  <div class="actions">
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+  </div>
+</section>
+</main>
+</div>
+
+<footer>
+  <b>HEMAZ HUB · CODEPY 30</b>
+  <div>DAY 1 | SESSION 1</div>
+  <div>Solve to Evolve to Learn.</div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  const max=d.scrollHeight-d.clientHeight;
+  document.getElementById('progress').style.width=(max>0?(d.scrollTop/max)*100:0)+'%';
+});
+</script>
+</body>
+</html>
